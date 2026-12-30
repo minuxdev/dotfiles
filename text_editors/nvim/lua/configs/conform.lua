@@ -16,6 +16,7 @@ conform.setup({
     json = { "prettier" },
     bash = { "shfmt" },
     sh = { "shfmt" },
+    -- prisma = { "prettier" }
   },
   format_on_save = {
     timeout_ms = 500,

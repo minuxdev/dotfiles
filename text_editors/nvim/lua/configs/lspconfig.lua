@@ -60,6 +60,9 @@ vim.lsp.config("ts_ls", {
 vim.lsp.config("eslint", {
   filetypes = { "javascript", "javascriptreact", "typescript", "typescriptreact" },
   cmd = { "eslint-language-server", "--stdio" },
+  useFlatConfig = false,
+  nodePath = "",
+  workingDirectory = { mode = "auto" }
 })
 
 -- json and jsonc
@@ -67,5 +70,10 @@ vim.lsp.config("json", {
   filetypes = { "json", "jsonc" }
 })
 
+-- prisma
+vim.lsp.config("prismals", {
+  filetypes = { "prisma" }
+})
+
 -- Enable
-vim.lsp.enable({ "lua_ls", "bashls", "yamlls", "taplo", "eslint", "ts_ls" })
+vim.lsp.enable({ "lua_ls", "bashls", "yamlls", "taplo", "eslint", "ts_ls", "prismals" })

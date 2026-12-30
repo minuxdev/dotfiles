@@ -18,5 +18,6 @@ V.wallpaper = "~/.config/hypr/apps/wallpaper"
 V.dynamic_wallpaper = "~/.config/hypr/apps/dynamic-wall 240"
 V.smb = V.terminal .. " -e sh -c ~/.config/hypr/apps/mount-shares"
 V.window_switcher = "~/.config/hypr/apps/window-switcher"
+V.screenshot = "~/.config/hypr/apps/screenshot"
 
 return V

@@ -1,5 +1,4 @@
 #!/bin/bash
-#
 
 set -e
 
@@ -10,7 +9,7 @@ date=$(date "+%F_%H%M%S")
 ROFI_THEME=~/.config/rofi/default.rasi
 
 # Checking dependencies
-if ! type grim || slurp || xrandr &>/div/null; then
+if ! type grim || slurp || xrandr &>/dev/null; then
   echo ":: Missing dependencies. Installing..."
   sudo pacman -S grim slurp xrand --needed
 fi
@@ -25,7 +24,6 @@ else
     echo -e "$REGION\n$OUTPUT\n$JOIN_DISPLAYS" | fzf --prompt="SELECT MODE"
   )
 fi
-
 
 # Create direcotry to store screenshots
 mkdir -p ~/screenshots && directory=~/screenshots
@@ -50,4 +48,3 @@ else
   grim "$directory/region-$date.jpg"
   notify-send -u low -t 2000 "All outputs were printed."
 fi
-

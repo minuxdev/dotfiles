@@ -23,6 +23,10 @@ sudo pacman -S taplo \
   prettier \
   lua-language-server --noconfirm --needed
 
+if command -v yay &>/dev/null; then
+  yay -S prisma-language-server --needed --noconfirm
+fi
+
 if command -v nvim &>/dev/null; then
   [ -d "$CONFIG_DIR/nvim" ] && mv "$CONFIG_DIR/nvim" "$CONFIG_DIR/nvim.bkp"
   cp -rv "$SCRIPT_DIR/nvim" "$CONFIG_DIR/"

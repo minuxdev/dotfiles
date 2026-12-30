@@ -18,9 +18,9 @@ cp -r "$SCRIPT_DIR"/. "$TMUX_DIR/"
 
 cat >~/.config/tmux/tmux.conf <<'EOF'
 # bind prefix key
-unbind c-b
-set prefix c-space
-bind-key c-space send-prefix
+unbind C-b
+set prefix C-Space
+bind-key C-Space send-prefix
 
 # split panes using i (vertically) and o (horizontally)
 bind o split-window -v

@@ -17,7 +17,7 @@ hl.bind("SUPER + e", hl.dsp.exec_cmd(vars.term_file_manager))
 hl.bind("SUPER + m", hl.dsp.exec_cmd(vars.window_switcher))
 hl.bind("SUPER + s", hl.dsp.exec_cmd(vars.smb))
 hl.bind("SUPER + b", hl.dsp.exec_cmd(vars.web))
--- hl.bind("Print", hl.dsp.exec_cmd(vars.screenshot))
+hl.bind("SUPER + p", hl.dsp.exec_cmd(vars.screenshot))
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(vars.terminal))
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd(vars.rofi))
 --

@@ -81,8 +81,8 @@ ExecStart=-/sbin/agetty -o '-p -- \u' --noclear --autologin minux %I $TERM
 EOF
 }
 
-# _hyprland
-# _waybar
-# _rofi
-# _notifications
+_hyprland
+_waybar
+_rofi
+_notifications
 _display_manager
