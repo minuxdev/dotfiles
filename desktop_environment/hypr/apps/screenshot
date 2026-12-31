@@ -1,50 +1,58 @@
 #!/bin/bash
-
-set -e
+set -euo pipefail
 
 JOIN_DISPLAYS='JOIN DISPLAYS'
-OUTPUT="SPECIFICY DISPLAY"
+OUTPUT='SPECIFY DISPLAY'
 REGION='SELECT REGION'
 date=$(date "+%F_%H%M%S")
-ROFI_THEME=~/.config/rofi/default.rasi
+ROFI_THEME="$HOME/.config/rofi/default.rasi"
+directory="$HOME/screenshots"
 
-# Checking dependencies
-if ! type grim || slurp || xrandr &>/dev/null; then
-  echo ":: Missing dependencies. Installing..."
-  sudo pacman -S grim slurp xrand --needed
+missing=()
+for cmd in grim slurp wlr-randr notify-send; do
+  command -v "$cmd" &>/dev/null || missing+=("$cmd")
+done
+
+if ((${#missing[@]} > 0)); then
+  echo ":: Missing dependencies (${missing[*]}). Installing..."
+  sudo pacman -S --needed grim slurp wlr-randr libnotify
 fi
 
-# Choose displayer
-if type rofi &>/dev/null; then
-  selected=$(
-    echo -e "$REGION\n$OUTPUT\n$JOIN_DISPLAYS" | rofi -dmenu -theme "$ROFI_THEME"
-  )
-else
-  selected=$(
-    echo -e "$REGION\n$OUTPUT\n$JOIN_DISPLAYS" | fzf --prompt="SELECT MODE"
-  )
-fi
-
-# Create direcotry to store screenshots
-mkdir -p ~/screenshots && directory=~/screenshots
-
-if [[ "$selected" = "$REGION" ]]; then
-  sleep 1
-  grim -g "$(slurp)" "$directory/region-$date.jpg"
-  notify-send -u low -t 2000 "Region was printed."
-elif [[ "$selected" = "$OUTPUT" ]]; then
-  outputs=$(xrandr | grep 'connected' | awk ' { print $1 }')
-
-  if type rofi &>/dev/null; then
-    output=$(echo "$outputs" | rofi -dmenu -theme $ROFI_THEME --prompt "Display: ")
+menu() {
+  local prompt="$1"
+  if command -v rofi &>/dev/null; then
+    rofi -dmenu -theme "$ROFI_THEME" -p "$prompt"
+  elif command -v fzf &>/dev/null; then
+    fzf --prompt="$prompt "
   else
-    output=$(echo "$outputs" | fzf --prompt="Display: ")
+    echo "Error: neither rofi nor fzf is installed." >&2
+    exit 1
   fi
+}
+
+selected=$(printf '%s\n' "$REGION" "$OUTPUT" "$JOIN_DISPLAYS" | menu "Mode:")
+[[ -n "${selected:-}" ]] || exit 0
+
+mkdir -p "$directory"
+
+case "$selected" in
+"$REGION")
   sleep 1
-  grim -o "$output" "$directory/joined-displays-$date.jpg"
-  notify-send -u low -t 2000 "$output was printed."
-else
+  geom=$(slurp) || exit 0
+  grim -g "$geom" "$directory/region-$date.png"
+  notify-send -u low -t 2000 "Region was captured."
+  ;;
+"$OUTPUT")
+  outputs=$(wlr-randr | awk '/^[A-Za-z0-9_-]+ / {print $1}')
+  output=$(printf '%s\n' "$outputs" | menu "Display:")
+  [[ -n "${output:-}" ]] || exit 0
   sleep 1
-  grim "$directory/region-$date.jpg"
-  notify-send -u low -t 2000 "All outputs were printed."
-fi
+  grim -o "$output" "$directory/output-$output-$date.png"
+  notify-send -u low -t 2000 "$output was captured."
+  ;;
+"$JOIN_DISPLAYS")
+  sleep 1
+  grim "$directory/joined-displays-$date.png"
+  notify-send -u low -t 2000 "All outputs were captured."
+  ;;
+esac
